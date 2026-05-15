@@ -1,0 +1,120 @@
+/* Awesome Connected Things Security — custom Material theme overrides */
+
+:root {
+  --md-primary-fg-color: #ff1744;
+  --md-primary-fg-color--light: #ff5252;
+  --md-primary-fg-color--dark: #d50000;
+  --md-accent-fg-color: #ff1744;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0a0e1a;
+  --md-default-bg-color--light: #131829;
+  --md-default-fg-color: #e6e9ef;
+  --md-default-fg-color--light: #b8c0d0;
+  --md-default-fg-color--lighter: #8b95ad;
+  --md-code-bg-color: #131829;
+  --md-code-fg-color: #e6e9ef;
+}
+
+/* Hero landing on index */
+.hero {
+  text-align: center;
+  padding: 4rem 1rem 3rem;
+  background:
+    radial-gradient(800px circle at 20% 0%, rgba(255,23,68,0.15), transparent 50%),
+    radial-gradient(600px circle at 80% 20%, rgba(0,229,255,0.10), transparent 50%);
+  border-radius: 16px;
+  margin: 2rem 0;
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  margin: 1rem 0;
+}
+.hero h1 .grad {
+  background: linear-gradient(135deg, #ff1744 0%, #ff5252 50%, #ff6e40 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero p.lead {
+  font-size: 1.25rem;
+  color: var(--md-default-fg-color--light);
+  max-width: 680px;
+  margin: 0 auto 2rem;
+}
+.hero-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+.hero-actions a.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.625rem;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.hero-actions a.btn-primary {
+  background: linear-gradient(135deg, #ff1744 0%, #ff5252 100%);
+  color: #0a0e1a;
+  box-shadow: 0 4px 24px rgba(255,23,68,0.4);
+}
+.hero-actions a.btn-primary:hover { transform: translateY(-2px); }
+.hero-actions a.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  color: var(--md-default-fg-color);
+}
+
+/* Stats row */
+.stats {
+  display: flex; gap: 3rem; justify-content: center; margin-top: 3rem; flex-wrap: wrap;
+}
+.stat { text-align: center; }
+.stat .num {
+  font-size: 2rem; font-weight: 800;
+  background: linear-gradient(135deg, #ff1744, #ff6e40);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stat .lbl {
+  color: var(--md-default-fg-color--lighter);
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px;
+}
+
+/* Path cards grid */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.card {
+  background: var(--md-default-bg-color--light, #131829);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: transform 0.15s, border-color 0.15s;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.card:hover { transform: translateY(-3px); border-color: #ff1744; }
+.card .icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+.card .name { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+.card .desc { color: var(--md-default-fg-color--light); font-size: 0.875rem; margin-bottom: 0.75rem; }
+.card .meta { display: flex; gap: 0.75rem; font-size: 0.75rem; color: var(--md-default-fg-color--lighter); border-top: 1px solid rgba(255,255,255,0.06); padding-top: 0.6rem; }
+
+/* CVE table styling */
+table.cves td code, table.cves td a.cve {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  color: #00e5ff;
+}
+.lvl { padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
+.lvl-b { background: rgba(0,230,118,0.15); color: #00e676; }
+.lvl-i { background: rgba(255,214,0,0.15); color: #ffd600; }
+.lvl-a { background: rgba(255,23,68,0.15); color: #ff1744; }
+
+/* Hide footer "Made with Material" since we set generator: false */
+.md-footer-meta__inner { padding-top: 0.5rem; padding-bottom: 0.5rem; }
