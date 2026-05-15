@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{# Full-bleed homepage override.
+   For the landing page (when page.is_homepage) we drop the sidebar, TOC, and
+   narrow content column. Material's standard layout returns for every other
+   page. #}
+
+{% block site_nav %}
+  {% if not page.is_homepage %}{{ super() }}{% endif %}
+{% endblock %}
+
+{% block content %}
+  {% if page.is_homepage %}
+    <div class="iotsec-landing">{{ page.content }}</div>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
